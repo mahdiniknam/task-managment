@@ -24,10 +24,11 @@ server.listen(3000,()=>{
 
 import express from "express";
 import taskRoute from "./routes/taskRoute.js";
+import logger from "./middlewares/logger.js";
 const app =  express();
 
 app.use(express.json());
-
+app.use(logger);
 app.use("/tasks",taskRoute);
 
 app.get("/",(req,res)=>{

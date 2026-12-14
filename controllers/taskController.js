@@ -1,5 +1,5 @@
 
-import {getAllTasks , createTask as createTaskService} from "./services/taskService.js";
+import {getAllTasks , createTask as createTaskService} from "../services/taskService.js";
 
 export const getTasks = (req,res)=>{
     res.json(getAllTasks());
