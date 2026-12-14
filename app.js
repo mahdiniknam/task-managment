@@ -28,34 +28,11 @@ const app =  express();
 
 app.use(express.json());
 
-app.get("/",(req,res)=>{
-    res.send("Welcom to Task Management API");
-});
 
 
-const tasks = [
-          { id: 1, title: "Learn Node.js", status: "completed" },
-          { id: 2, title: "Build HTTP Server", status: "pending" }
-];
-app.get("/tasks",(req,res)=>{
-    res.json(tasks);
-});
 
-app.post("/tasks",(req,res)=>{
-    const title = req.body.title;
-    if(typeof title !== "string" || !title.trim()){
-        res.status(400).json({message:"title is required"});
-    }else{
 
-        const newTask={
-            id : tasks.length+1,
-            title : title.trim(),
-            status : "pending"
-        }
-        tasks.push(newTask);
-        res.status(201).json(newTask);
-    }
-});
+
 
 app.listen(3000,()=>{
     console.log("Server is running on port 3000");
