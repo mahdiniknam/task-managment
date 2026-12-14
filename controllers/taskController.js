@@ -1,43 +1,19 @@
-import { getAllTasks,createTask } from "../services/taskService.js";
 
-async function addTask(req, res) {
+import {getAllTasks , createTask as createTaskService} from "./services/taskService.js";
 
-    let body = "";
-
-    for await (const chunk of req) {
-        body += chunk;
-    }
-
-    try {
-        const data = JSON.parse(body);
-
-        if (typeof data.title !== "string" || !data.title.trim()) {
-            res.statusCode = 400;
-            res.end(JSON.stringify({
-                message: "Title is required"
-            }));
-            return;
-        }
-
-        const newTask = createTask(data.title);
-
-        res.statusCode = 201;
-        res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify(newTask));
-
-    } catch (error) {
-        res.statusCode = 400;
-        res.end(JSON.stringify({
-            message: "Invalid JSON"
-        }));
-    }
+export const getTasks = (req,res)=>{
+    res.json(getAllTasks());
 }
 
 
- function getTasks(req,res) {
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify(getAllTasks()));
+export const createTask = (req,res)=>{
+    const title = req.body.title;
+
+    if(typeof title !== "string" || !title.trim()){
+        return res.status(400).json({message : "title is required"});
+    }
+
+    const newTask = createTaskService(title);
+
+    res.status(201).json(newTask);
 }
-
-
-export {addTask,getTasks};

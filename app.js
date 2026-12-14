@@ -23,12 +23,16 @@ server.listen(3000,()=>{
 
 
 import express from "express";
-
+import taskRoute from "./routes/taskRoute.js";
 const app =  express();
 
 app.use(express.json());
 
+app.use("/tasks",taskRoute);
 
+app.get("/",(req,res)=>{
+    res.send("Welcom to Task Management API");
+});
 
 
 

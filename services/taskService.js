@@ -10,15 +10,15 @@ function getAllTasks(){
 }
 
 function createTask(title){
-    const task={
+    const newTask={
         id : tasks.length+1,
         title : title,
         status : "pending"
     }
 
-    tasks.push(task);
+    tasks.push(newTask);
 
-    return task;
+    return newTask;
 }
 
 
